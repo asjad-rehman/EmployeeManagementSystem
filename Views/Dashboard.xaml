@@ -196,18 +196,51 @@
                                     FontSize="16"
                                     TextColor="White" />
                             </HorizontalStackLayout>
-                            <HorizontalStackLayout Spacing="10">
-                                <Image 
-                                    Source="tot.dpt.png"
-                                    WidthRequest="23"
-                                    HeightRequest="23"
-                                    VerticalOptions="Center" />
-                                <Label 
-                                    Text="{Binding Departments.Count, StringFormat='Total Departments: {0}'}"
-                                    FontSize="16"
-                                    TextColor="White" />
-                            </HorizontalStackLayout>
+                            
                         </StackLayout>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Department Overview Card -->
+                <Frame 
+                    Grid.Row="0" 
+Grid.Column="2"
+BackgroundColor="#756a99"
+CornerRadius="20"
+HeightRequest="150"
+WidthRequest="300"
+Padding="10"
+Margin="90,0,50,0"
+HasShadow="True">
+                    <StackLayout>
+                        <HorizontalStackLayout Spacing="10">
+                            <Image 
+                                Source="dept.overview1.png"
+                                WidthRequest="50"
+                                HeightRequest="50"
+                                VerticalOptions="Center" />
+                            <Label 
+    Text="Department Overview"
+    FontFamily="LatoBold"
+    FontSize="18"
+    TextColor="White"
+    VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <BoxView 
+                            HeightRequest="20"
+                            BackgroundColor="White"
+                            Margin="10,50,10,10"/>
+                        <HorizontalStackLayout Spacing="10">
+                            <Image 
+        Source="tot.dpt.png"
+        WidthRequest="23"
+        HeightRequest="23"
+        VerticalOptions="Center" />
+                            <Label 
+        Text="{Binding Departments.Count, StringFormat='Total Departments: {0}'}"
+        FontSize="16"
+        TextColor="White" />
+                        </HorizontalStackLayout>
                     </StackLayout>
                 </Frame>
 
