@@ -38,31 +38,32 @@ namespace EmployeeManagementSystem.Services
 
             var command = connection.CreateCommand();
             command.CommandText = @"
-                CREATE TABLE IF NOT EXISTS Employees (
-                    EmployeeID INTEGER PRIMARY KEY AUTOINCREMENT,
-                    Name TEXT NOT NULL,
-                    Department TEXT,
-                    Position TEXT,
-                    Email TEXT
-                );
+        CREATE TABLE IF NOT EXISTS Employees (
+            EmployeeID INTEGER PRIMARY KEY AUTOINCREMENT,
+            Name TEXT NOT NULL,
+            Department TEXT,
+            Position TEXT,
+            Email TEXT
+        );
 
-                CREATE TABLE IF NOT EXISTS Departments (
-                    DepartmentID INTEGER PRIMARY KEY AUTOINCREMENT,
-                    DepartmentName TEXT NOT NULL
-                );
+        CREATE TABLE IF NOT EXISTS Departments (
+            DepartmentID INTEGER PRIMARY KEY AUTOINCREMENT,
+            DepartmentName TEXT NOT NULL
+        );
 
-                CREATE TABLE IF NOT EXISTS LeaveRequests (
-                    LeaveRequestID INTEGER PRIMARY KEY AUTOINCREMENT,
-                    EmployeeID INTEGER,
-                    StartDate TEXT,
-                    EndDate TEXT,
-                    Reason TEXT,
-                    ApprovalStatus TEXT,
-                    FOREIGN KEY (EmployeeID) REFERENCES Employees (EmployeeID)
-                );
-            ";
+        CREATE TABLE IF NOT EXISTS LeaveRequests (
+            LeaveRequestID INTEGER PRIMARY KEY AUTOINCREMENT,
+            EmployeeID INTEGER,
+            StartDate TEXT,
+            EndDate TEXT,
+            Reason TEXT,
+            ApprovalStatus TEXT,
+            FOREIGN KEY (EmployeeID) REFERENCES Employees (EmployeeID)
+        );
+    ";
             command.ExecuteNonQuery();
         }
+
 
         public async Task AddLeaveRequestAsync(LeaveRequest leaveRequest)
         {
@@ -89,16 +90,53 @@ namespace EmployeeManagementSystem.Services
             }
         }
 
+        public async Task UpdateEmployeeAsync(Employee employee)
+        {
+            await _database.UpdateAsync(employee);
+        }
+
+        public async Task DeleteEmployeeAsync(int employeeId)
+        {
+            var employee = await _database.Table<Employee>()
+                                           .FirstOrDefaultAsync(e => e.EmployeeID == employeeId);
+            if (employee != null)
+            {
+                await _database.DeleteAsync(employee);
+            }
+        }
+
+
         public async Task AddEmployeeAsync(Employee employee)
         {
             await _database.InsertAsync(employee);
         }
 
-        // Get all employees
         public async Task<List<Employee>> GetEmployeesAsync()
         {
             return await _database.Table<Employee>().ToListAsync();
         }
+
+        public async Task<List<Employee>> GetEmployeesByDepartmentAsync(string department)
+        {
+            return await _database.Table<Employee>()
+                                  .Where(e => e.Department.ToLower() == department.ToLower())
+                                  .ToListAsync();
+        }
+
+        public async Task<List<Employee>> GetEmployeesByNameAsync(string name)
+        {
+            return await _database.Table<Employee>()
+                                  .Where(e => e.Name.ToLower().Contains(name.ToLower()))
+                                  .ToListAsync();
+        }
+
+        public async Task<List<Employee>> GetEmployeesByPositionAsync(string position)
+        {
+            return await _database.Table<Employee>()
+                                  .Where(e => e.Position.ToLower() == position.ToLower())
+                                  .ToListAsync();
+        }
+
         public async Task<List<UserAccount>> GetUserAccountsAsync()
         {
             return await _database.Table<UserAccount>().ToListAsync();
