@@ -26,11 +26,11 @@ public partial class EmployeeManagement : ContentPage
         // Aelin: Added mock employee data but backend devs need to remove this and add the logic 
         FilteredEmployees = new ObservableCollection<Employee>
             {
-                new Employee { Name = "Reham Afzal", Position = "Backend Developer", Department = "Development", Email = "reham.afzal@gmail.com" },
-                new Employee { Name = "Ron Dickson", Position = "Backend Developer", Department = "Development", Email = "ron.dickson@gmail.com" },
-                new Employee { Name = "Sanskar Bhattarai", Position = "Backend Developer", Department = "Development", Email = "sanskar.bhattarai@gmail.com" },
-                new Employee { Name = "Muhammad Hashmi", Position = "Frontend Developer", Department = "UI/UX", Email = "muhammad.hashmi@gmail.com" },
-                new Employee { Name = "Aelin Med", Position = "Frontend Developer", Department = "UI/UX", Email = "aelin.med@gmail.com" }
+                new Employee { Name = "Reham Afzal", Position = "Backend Developer", Department = "Development", Email = "reham.afzal@gmail.com", EmployeeID = 654321},
+                new Employee { Name = "Ron Dickson", Position = "Backend Developer", Department = "Development", Email = "ron.dickson@gmail.com", EmployeeID = 123456 },
+                new Employee { Name = "Sanskar Bhattarai", Position = "Backend Developer", Department = "Development", Email = "sanskar.bhattarai@gmail.com", EmployeeID = 345612 },
+                new Employee { Name = "Muhammad Hashmi", Position = "Frontend Developer", Department = "UI/UX", Email = "muhammad.hashmi@gmail.com", EmployeeID = 112344 },
+                new Employee { Name = "Aelin Med", Position = "Frontend Developer", Department = "UI/UX", Email = "aelin.med@gmail.com", EmployeeID = 115735 }
             };
 
         BindingContext = this;

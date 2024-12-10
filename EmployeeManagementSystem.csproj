@@ -99,13 +99,16 @@
 	  <None Remove="Resources\Images\dashboard_4.png" />
 	  <None Remove="Resources\Images\dpt.manag.png" />
 	  <None Remove="Resources\Images\dpt.manag1.png" />
+	  <None Remove="Resources\Images\dpt.png" />
 	  <None Remove="Resources\Images\dpt_mng.png" />
 	  <None Remove="Resources\Images\email.png" />
 	  <None Remove="Resources\Images\email1.png" />
+	  <None Remove="Resources\Images\email4.png" />
 	  <None Remove="Resources\Images\emp.overview.png" />
 	  <None Remove="Resources\Images\emp.overview1.png" />
 	  <None Remove="Resources\Images\employee_management.png" />
 	  <None Remove="Resources\Images\emp_manag.png" />
+	  <None Remove="Resources\Images\id.png" />
 	  <None Remove="Resources\Images\leave.png" />
 	  <None Remove="Resources\Images\leave.req.png" />
 	  <None Remove="Resources\Images\leave.req1.png" />
