@@ -91,49 +91,62 @@
 
         <!-- Header -->
         <Label Grid.Column="1"
-       Grid.Row="0"
-       Text="Employee Management"
-       FontFamily="LatoBold"
-       Margin="20,15,0,0"
-       HorizontalOptions="Start"
-       VerticalOptions="Start"
-       FontSize="17"
-       FontAttributes="Bold"
-       TextColor="White" />
+               Grid.Row="0"
+               Text="Employee Management"
+               FontFamily="LatoBold"
+               Margin="20,15,0,0"
+               HorizontalOptions="Start"
+               VerticalOptions="Start"
+               FontSize="17"
+               FontAttributes="Bold"
+               TextColor="White" />
 
         <!-- Divider Line -->
         <BoxView Grid.Column="1"
-         Grid.Row="0"
-         BackgroundColor="White"
-         HeightRequest="1"
-         HorizontalOptions="FillAndExpand"
-         VerticalOptions="Center"
-         Margin="0,50,0,10" />
+                 Grid.Row="0"
+                 BackgroundColor="White"
+                 HeightRequest="1"
+                 HorizontalOptions="FillAndExpand"
+                 VerticalOptions="Center"
+                 Margin="0,50,0,10" />
 
-
-        <!-- Search Box -->
-        <Entry Grid.Column="1"
-               Grid.Row="1"
-               Placeholder="Search by Employee ID, Name, or Department"
-               PlaceholderColor="Gray"
-               BackgroundColor="White"
-               Margin="20,10,20,10"
-               HorizontalOptions="Fill"
-               VerticalOptions="Start"
-               FontSize="15"
-               FontFamily="Lato"
-               TextColor="Black"
-               Text="{Binding SearchQuery, Mode=TwoWay}" />
+        <!-- Search Box with Button -->
+        <Grid Grid.Column="1"
+              Grid.Row="1"
+              Padding="20,10,20,10"
+              ColumnDefinitions="*,Auto"
+              HorizontalOptions="Fill"
+              VerticalOptions="Start">
+            <!-- Search Input -->
+            <Entry x:Name="SearchEntry"
+                   Placeholder="Search employees by Name or ID..."
+                   PlaceholderColor="Gray"
+                   BackgroundColor="White"
+                   TextChanged="OnSearchTextChanged"
+                   FontSize="15"
+                   FontFamily="Lato"
+                   TextColor="Black" />
+            <!-- Search Button -->
+            <Button Text="Search"
+                    Grid.Column="1"
+                    BackgroundColor="#2d2653"
+                    TextColor="White"
+                    FontFamily="LatoBold"
+                    FontSize="15"
+                    Clicked="OnSearchButtonClicked"
+                    VerticalOptions="Center" />
+        </Grid>
 
         <!-- Employee Cards Section -->
         <CollectionView Grid.Column="1"
-                Grid.Row="2"
-                ItemsSource="{Binding FilteredEmployees}"
-                HorizontalOptions="Start" VerticalOptions="Start">
+                        Grid.Row="2"
+                        ItemsSource="{Binding FilteredEmployees}"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Start">
             <CollectionView.ItemsLayout>
                 <GridItemsLayout Orientation="Vertical"
-                         VerticalItemSpacing="20"
-                    HorizontalItemSpacing="20"/>
+                                 VerticalItemSpacing="20"
+                                 HorizontalItemSpacing="20" />
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
