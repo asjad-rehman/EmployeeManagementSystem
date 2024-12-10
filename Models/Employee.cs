@@ -1,20 +1,19 @@
-﻿using SQLite;
+using SQLite;
 using System.ComponentModel;
 
 namespace EmployeeManagementSystem.Models
 {
     public class Employee : INotifyPropertyChanged
     {
-        
         private int _employeeID;
         private string _name;
         private string _department;
         private string _email;
         private string _position;
 
+        [PrimaryKey, AutoIncrement] // Mark EmployeeID as Primary Key and Auto Increment
         public int EmployeeID
         {
-           
             get => _employeeID;
             set
             {
