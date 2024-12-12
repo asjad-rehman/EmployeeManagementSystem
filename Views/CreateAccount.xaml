@@ -52,13 +52,13 @@ WidthRequest="130"
        Margin="10"/>
                 <Entry 
     Grid.Column="1"
-    Placeholder="Enter your First Name..."
+    Placeholder="Enter your Name..."
     BackgroundColor="AliceBlue"
     VerticalOptions="CenterAndExpand"
     TextColor="Black"
-    Margin="30,10,10,10"
+    Margin="10"
     WidthRequest="400"
-    HorizontalOptions="CenterAndExpand"
+    HorizontalOptions="StartAndExpand"
     HeightRequest="20"/>
 
 
