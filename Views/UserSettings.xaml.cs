@@ -20,7 +20,7 @@ namespace EmployeeManagementSystem.Views
         public UserSettings()
         {
             InitializeComponent();
-            _databaseService = new DatabaseService();
+            _databaseService = App.Database;
             ProfileImageSource = Preferences.Get("ProfileImagePath", "logo_app.png");
             BindingContext = this;
         }

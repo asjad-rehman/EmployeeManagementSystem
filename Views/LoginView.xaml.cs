@@ -1,7 +1,5 @@
-
 using EmployeeManagementSystem.Models;
 using EmployeeManagementSystem.Services;
-using Microsoft.Maui.ApplicationModel.Communication;
 using System.Text.RegularExpressions;
 
 namespace EmployeeManagementSystem.Views
@@ -13,7 +11,7 @@ namespace EmployeeManagementSystem.Views
 
         public LoginView()
         {
-            _databaseService = new DatabaseService();
+            _databaseService = App.Database;
             InitializeComponent();
             LoadRememberedCredentials();
             AddDefaultLoginCredentialsAsync();
@@ -50,7 +48,7 @@ namespace EmployeeManagementSystem.Views
             // Check credentials (for demonstration purposes; replace with actual authentication)
             var userAccount = await _databaseService.AuthenticateUserAsync(enteredEmail);
 
-            if (userAccount!=null && userAccount.PasswordHash==enteredPassword)
+            if (userAccount != null && DatabaseService.VerifyPassword(enteredPassword, userAccount.PasswordHash))
             {
                 if (rememberMeCheckBox.IsChecked)
                 {
@@ -114,8 +112,8 @@ namespace EmployeeManagementSystem.Views
                 var defaultUser = new UserAccount
                 {
                     Email = "user@example.com",
-                    PasswordHash = "password123",
-                    Role = "User"
+                    PasswordHash = DatabaseService.HashPassword("password123"),
+                    Role = "Admin"
                 };
                 await _databaseService.AddUserAccountAsync(defaultUser);
             }

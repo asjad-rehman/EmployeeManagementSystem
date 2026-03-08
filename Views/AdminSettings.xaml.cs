@@ -42,10 +42,15 @@ namespace EmployeeManagementSystem.Views
                 var employees = await _databaseService.GetEmployeesAsync();
                 Employees = new ObservableCollection<Employee>(employees);
 
-                // Populate Departments based on employees
+                // Load departments from database and merge with employee data
+                var savedDepartments = await _databaseService.GetDepartmentsAsync();
+
                 Departments.Clear();
+
+                // Add departments from employee data
                 foreach (var employee in employees)
                 {
+                    if (string.IsNullOrWhiteSpace(employee.Department)) continue;
                     var department = Departments.FirstOrDefault(d => d.DepartmentName == employee.Department);
                     if (department != null)
                     {
@@ -61,12 +66,26 @@ namespace EmployeeManagementSystem.Views
                     }
                 }
 
+                // Add saved departments that don't have employees yet
+                foreach (var savedDept in savedDepartments)
+                {
+                    if (!Departments.Any(d => d.DepartmentName.Equals(savedDept.DepartmentName, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        Departments.Add(new Department
+                        {
+                            DepartmentID = savedDept.DepartmentID,
+                            DepartmentName = savedDept.DepartmentName,
+                            Employees = new ObservableCollection<Employee>()
+                        });
+                    }
+                }
+
                 OnPropertyChanged(nameof(Employees));
                 OnPropertyChanged(nameof(Departments));
             }
             catch (Exception ex)
             {
-                await DisplayAlert("Error", $"Failed to load employees: {ex.Message}", "OK");
+                await DisplayAlert("Error", $"Failed to load data: {ex.Message}", "OK");
             }
         }
 
@@ -200,7 +219,7 @@ namespace EmployeeManagementSystem.Views
 
         private async void OnAddDepartmentButtonClicked(object sender, EventArgs e)
         {
-            string departmentName = await Application.Current.MainPage.DisplayPromptAsync("New Department", "Enter the name of the department:");
+            string departmentName = await DisplayPromptAsync("New Department", "Enter the name of the department:");
             if (string.IsNullOrWhiteSpace(departmentName))
             {
                 await DisplayAlert("Error", "Department name cannot be empty.", "OK");
@@ -213,13 +232,26 @@ namespace EmployeeManagementSystem.Views
                 return;
             }
 
-            Departments.Add(new Department
+            try
             {
-                DepartmentName = departmentName,
-                Employees = new ObservableCollection<Employee>()
-            });
+                // Save to database
+                var deptEntity = new DepartmentEntity { DepartmentName = departmentName };
+                await _databaseService.AddDepartmentAsync(deptEntity);
 
-            await DisplayAlert("Success", $"Department '{departmentName}' added successfully!", "OK");
+                // Add to UI collection
+                Departments.Add(new Department
+                {
+                    DepartmentID = deptEntity.DepartmentID,
+                    DepartmentName = departmentName,
+                    Employees = new ObservableCollection<Employee>()
+                });
+
+                await DisplayAlert("Success", $"Department '{departmentName}' added successfully!", "OK");
+            }
+            catch (Exception ex)
+            {
+                await DisplayAlert("Error", $"Failed to add department: {ex.Message}", "OK");
+            }
         }
 
         private async void OnDashboardButtonClicked(object sender, EventArgs e) => await App.NavigateToPage(new Dashboard());

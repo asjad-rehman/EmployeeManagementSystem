@@ -226,10 +226,10 @@ HasShadow="True">
     TextColor="White"
     VerticalOptions="Center" />
                         </HorizontalStackLayout>
-                        <BoxView 
-                            HeightRequest="20"
+                        <BoxView
+                            HeightRequest="1"
                             BackgroundColor="White"
-                            Margin="10,50,10,10"/>
+                            Margin="0,10,0,10"/>
                         <HorizontalStackLayout Spacing="10">
                             <Image 
         Source="tot.dpt.png"
@@ -237,7 +237,7 @@ HasShadow="True">
         HeightRequest="23"
         VerticalOptions="Center" />
                             <Label 
-        Text="{Binding Departments.Count, StringFormat='Total Departments: {0}'}"
+        Text="{Binding Departments, StringFormat='Total Departments: {0}'}"
         FontSize="16"
         TextColor="White" />
                         </HorizontalStackLayout>
