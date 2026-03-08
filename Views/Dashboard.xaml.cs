@@ -65,26 +65,37 @@ namespace EmployeeManagementSystem.Views
                 OnPropertyChanged();
             }
         }
-        public  Dashboard()
+        public Dashboard()
         {
             InitializeComponent();
-            _databaseService = new DatabaseService();
-            Employees = Preferences.Get("EmployeeCount", 0); 
-            Departments = Preferences.Get("DepartmentCount", 0);
+            _databaseService = App.Database;
             LeaveRequestsList = new ObservableCollection<LeaveRequest>();
             ProfileImageSource = Preferences.Get("ProfileImagePath", "logo_app.png");
-            // Aelin: Temporary default name (needs to be personalized to user)
-            UserName = Preferences.Get("CurrentUserEmail", "Aelin");
-            // Aelin: Binding
+            UserName = Preferences.Get("CurrentUserEmail", "User");
             BindingContext = this;
-            LoadLeaveRequests();
-
+            LoadDashboardDataAsync();
         }
-        private async void LoadLeaveRequests()
+
+        private async void LoadDashboardDataAsync()
         {
             try
             {
+                // Load employees count
+                var employees = await _databaseService.GetEmployeesAsync();
+                Employees = employees.Count;
+
+                // Load departments count
+                var departments = await _databaseService.GetDepartmentsAsync();
+                var uniqueDepartments = employees
+                    .Where(e => !string.IsNullOrWhiteSpace(e.Department))
+                    .Select(e => e.Department)
+                    .Distinct()
+                    .Count();
+                Departments = Math.Max(departments.Count, uniqueDepartments);
+
+                // Load leave requests
                 var leaveRequests = await _databaseService.GetLeaveRequestsAsync();
+                LeaveRequestsList.Clear();
                 foreach (var request in leaveRequests)
                 {
                     LeaveRequestsList.Add(request);
@@ -92,12 +103,12 @@ namespace EmployeeManagementSystem.Views
             }
             catch (Exception ex)
             {
-                await DisplayAlert("Error", $"Failed to load leave requests: {ex.Message}", "OK");
+                await DisplayAlert("Error", $"Failed to load dashboard data: {ex.Message}", "OK");
             }
         }
-        public event PropertyChangedEventHandler PropertyChanged;
+        public new event PropertyChangedEventHandler PropertyChanged;
 
-        protected void OnPropertyChanged(string propertyName)
+        protected void OnPropertyChanged(string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }

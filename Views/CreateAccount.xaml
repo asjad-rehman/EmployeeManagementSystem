@@ -4,176 +4,183 @@
              x:Class="EmployeeManagementSystem.Views.CreateAccount"
              Title="CreateAccount"
              Shell.NavBarIsVisible="False"
+             BackgroundColor="#756a99"
              MinimumHeightRequest="600"
              MinimumWidthRequest="1200">
     <ScrollView>
     <VerticalStackLayout
-        BackgroundColor="#756a99">
-        <Label 
+        BackgroundColor="#756a99"
+        Padding="30">
+        <Label
             Text="Create New Account"
-            VerticalOptions="Center" 
-            HorizontalOptions="CenterAndExpand" 
+            VerticalOptions="Center"
+            HorizontalOptions="CenterAndExpand"
             FontSize="Header"
             FontAttributes="Bold"
-            Margin="10"/>
-        
-            <!-- Name Entry -->
-            <Grid Margin="0,10,0,0" ColumnDefinitions=".2*,.4*, .2*, .4*">
-                <RoundRectangle BackgroundColor="#1a1c3d" 
-            CornerRadius="10"
-            HeightRequest="45"
-            WidthRequest="130"
-                            Grid.Column="0"
-                            HorizontalOptions="CenterAndExpand"
-                            Margin="10"/>
-                <Label Text="Name:" 
-                   Grid.Column="0" 
+            FontFamily="LatoBold"
+            TextColor="White"
+            Margin="0,10,0,20"/>
+
+        <!-- Error/Status Label -->
+        <Label x:Name="statusLabel"
+               TextColor="Red"
+               IsVisible="False"
+               HorizontalOptions="Center"
+               FontSize="14"
+               Margin="0,0,0,10"/>
+
+        <!-- Name Entry -->
+        <Grid Margin="0,10,0,0" ColumnDefinitions=".3*,.7*" HorizontalOptions="Center" WidthRequest="600">
+            <RoundRectangle BackgroundColor="#1d203e"
+                CornerRadius="10"
+                HeightRequest="45"
+                WidthRequest="130"
+                Grid.Column="0"
+                HorizontalOptions="CenterAndExpand"/>
+            <Label Text="Name:"
+                   FontFamily="LatoBold"
+                   Grid.Column="0"
                    HorizontalOptions="CenterAndExpand"
                    VerticalOptions="Center"
                    TextColor="White"
-                   FontSize="Small"
-                   Margin="10"/>
+                   FontSize="18"/>
+            <Entry x:Name="nameEntry"
+                Grid.Column="1"
+                Placeholder="Enter your Name..."
+                BackgroundColor="AliceBlue"
+                VerticalOptions="CenterAndExpand"
+                TextColor="Black"
+                HeightRequest="45"/>
+        </Grid>
 
-
-                <RoundRectangle BackgroundColor="#1d203e" 
-CornerRadius="10"
-HeightRequest="45"
-WidthRequest="130"
+        <!-- Email Entry -->
+        <Grid Margin="0,20,0,0" ColumnDefinitions=".3*,.7*" HorizontalOptions="Center" WidthRequest="600">
+            <RoundRectangle BackgroundColor="#1d203e"
+                CornerRadius="10"
+                HeightRequest="45"
+                WidthRequest="130"
                 Grid.Column="0"
-                HorizontalOptions="CenterAndExpand"
-                Margin="10"/>
-                <Label Text="Name:" 
-                       FontFamily="Lato"
-       Grid.Column="0" 
-       HorizontalOptions="CenterAndExpand"
-       VerticalOptions="Center"
-       TextColor="White"
-       FontSize="18"
-       Margin="10"/>
-                <Entry 
-    Grid.Column="1"
-    Placeholder="Enter your Name..."
-    BackgroundColor="AliceBlue"
-    VerticalOptions="CenterAndExpand"
-    TextColor="Black"
-    Margin="10"
-    WidthRequest="400"
-    HorizontalOptions="StartAndExpand"
-    HeightRequest="20"/>
-
-
-            </Grid>
-            <!-- Employee ID Entry -->
-            <Grid Margin="0,20,0,0" ColumnDefinitions=".2*,.4*,.2*,.4*">
-                <RoundRectangle BackgroundColor="#1d203e"     
-             CornerRadius="10"
-             HeightRequest="45"
-             WidthRequest="130"
-              Grid.Column="0"
-                     Margin="10"
-                            HorizontalOptions="CenterAndExpand"
-                            />
-            <Label Text="Employee ID:" 
-                   FontFamily="Lato"
-    Grid.Column="0" 
-    HorizontalOptions="CenterAndExpand"
-    VerticalOptions="Center"
-    TextColor="White"
-    FontSize="18"
-            Margin="10"/>
-            <Entry 
- Grid.Column="1"
- Placeholder="Enter your Employee ID..."
- BackgroundColor="AliceBlue"
- VerticalOptions="Center"
-         HorizontalOptions="StartAndExpand"
-         Grid.ColumnSpan="3"
- WidthRequest="400"
-                HeightRequest="20"
- TextColor="Black"
- Opacity=".9"
-         Margin="10"/>
-        </Grid>
-            <!-- Email Entry -->
-            <Grid Margin="0,20,0,0" ColumnDefinitions=".2*,.4*,.2*,.4*">
-                <RoundRectangle BackgroundColor="#1d203e"     
-                    CornerRadius="10"
-                    HeightRequest="45"
-                    WidthRequest="130"
-                            Margin="10"/>
-                <Label Text="Email:" 
-                       FontFamily="Lato"
-           Grid.Column="0" 
-           HorizontalOptions="CenterAndExpand"
-           VerticalOptions="Center"
-           TextColor="White"
-           FontSize="18"
-                   Margin="10"/>
-                <Entry 
-        Grid.Column="1"
-        Placeholder="Enter your email..."
-        BackgroundColor="AliceBlue"
-        VerticalOptions="Center"
-                HorizontalOptions="StartAndExpand"
-                Grid.ColumnSpan="3"
-        WidthRequest="1000"
-        TextColor="Black"
-        Opacity=".9"
-                Margin="10"/>
-            </Grid>
-            <!-- Password Entry -->
-        <Grid Margin="0,20,0,0" ColumnDefinitions=".2*,.4*,.2*,.4*">
-                <RoundRectangle BackgroundColor="#1d203e"
-                    Margin="10"
-                    CornerRadius="10"
-                    HeightRequest="45"
-                    WidthRequest="130"/>
-            <Label Text="Password:" 
-                   FontFamily="Lato"
-           Grid.Column="0" 
-           HorizontalOptions="CenterAndExpand"
-           VerticalOptions="Center"
-           TextColor="White"
-           FontSize="18"
-                   Margin="10"/>
-            <Entry 
-        Grid.Column="1"
-        Placeholder="Enter your password here..."
-        BackgroundColor="AliceBlue"
-        IsPassword="True"
-                HorizontalOptions="StartAndExpand"
-                WidthRequest="1000"
-                Grid.ColumnSpan="3"
-        VerticalOptions="Center"
-        TextColor="Black"
-                Margin="10"
-        Opacity=".9"/>
+                HorizontalOptions="CenterAndExpand"/>
+            <Label Text="Email:"
+                   FontFamily="LatoBold"
+                   Grid.Column="0"
+                   HorizontalOptions="CenterAndExpand"
+                   VerticalOptions="Center"
+                   TextColor="White"
+                   FontSize="18"/>
+            <Entry x:Name="emailEntry"
+                Grid.Column="1"
+                Placeholder="Enter your email..."
+                BackgroundColor="AliceBlue"
+                VerticalOptions="Center"
+                TextColor="Black"
+                Keyboard="Email"
+                HeightRequest="45"/>
         </Grid>
 
-            <!-- Create Account Button -->
-            <Button               
-BackgroundColor="#1a1c3d"
-Text="Create Account"
-TextColor="White"
-HeightRequest="60"
-                FontFamily="Lato"
-Margin="0,60,0,0"
-MaximumWidthRequest="150"
-Clicked="OnCreateAccountButtonClicked"
-/>
+        <!-- Password Entry -->
+        <Grid Margin="0,20,0,0" ColumnDefinitions=".3*,.7*" HorizontalOptions="Center" WidthRequest="600">
+            <RoundRectangle BackgroundColor="#1d203e"
+                CornerRadius="10"
+                HeightRequest="45"
+                WidthRequest="130"
+                Grid.Column="0"
+                HorizontalOptions="CenterAndExpand"/>
+            <Label Text="Password:"
+                   FontFamily="LatoBold"
+                   Grid.Column="0"
+                   HorizontalOptions="CenterAndExpand"
+                   VerticalOptions="Center"
+                   TextColor="White"
+                   FontSize="18"/>
+            <Entry x:Name="passwordEntry"
+                Grid.Column="1"
+                Placeholder="Enter your password..."
+                BackgroundColor="AliceBlue"
+                IsPassword="True"
+                VerticalOptions="Center"
+                TextColor="Black"
+                HeightRequest="45"/>
+        </Grid>
 
+        <!-- Confirm Password Entry -->
+        <Grid Margin="0,20,0,0" ColumnDefinitions=".3*,.7*" HorizontalOptions="Center" WidthRequest="600">
+            <RoundRectangle BackgroundColor="#1d203e"
+                CornerRadius="10"
+                HeightRequest="45"
+                WidthRequest="130"
+                Grid.Column="0"
+                HorizontalOptions="CenterAndExpand"/>
+            <Label Text="Confirm:"
+                   FontFamily="LatoBold"
+                   Grid.Column="0"
+                   HorizontalOptions="CenterAndExpand"
+                   VerticalOptions="Center"
+                   TextColor="White"
+                   FontSize="18"/>
+            <Entry x:Name="confirmPasswordEntry"
+                Grid.Column="1"
+                Placeholder="Confirm your password..."
+                BackgroundColor="AliceBlue"
+                IsPassword="True"
+                VerticalOptions="Center"
+                TextColor="Black"
+                HeightRequest="45"/>
+        </Grid>
 
-            <!-- Back Button -->
-        <Button    
-    BackgroundColor="#1a1c3d"
-    HeightRequest="60"
-    Text="Back"
-    FontFamily="Lato"
-    MaximumWidthRequest="150"
-    TextColor="White"
-    Margin="0,30,0,30"
-    Clicked="OnBackButtonClicked"/>
+        <!-- Role Picker -->
+        <Grid Margin="0,20,0,0" ColumnDefinitions=".3*,.7*" HorizontalOptions="Center" WidthRequest="600">
+            <RoundRectangle BackgroundColor="#1d203e"
+                CornerRadius="10"
+                HeightRequest="45"
+                WidthRequest="130"
+                Grid.Column="0"
+                HorizontalOptions="CenterAndExpand"/>
+            <Label Text="Role:"
+                   FontFamily="LatoBold"
+                   Grid.Column="0"
+                   HorizontalOptions="CenterAndExpand"
+                   VerticalOptions="Center"
+                   TextColor="White"
+                   FontSize="18"/>
+            <Picker x:Name="rolePicker"
+                Grid.Column="1"
+                BackgroundColor="AliceBlue"
+                TextColor="Black"
+                HeightRequest="45"
+                HorizontalOptions="FillAndExpand">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>User</x:String>
+                        <x:String>Admin</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+        </Grid>
 
+        <!-- Create Account Button -->
+        <Button
+            BackgroundColor="#1a1c3d"
+            Text="Create Account"
+            TextColor="White"
+            HeightRequest="50"
+            FontFamily="LatoBold"
+            Margin="0,40,0,0"
+            WidthRequest="200"
+            CornerRadius="10"
+            Clicked="OnCreateAccountButtonClicked"/>
+
+        <!-- Back Button -->
+        <Button
+            BackgroundColor="#1a1c3d"
+            HeightRequest="50"
+            Text="Back to Login"
+            FontFamily="LatoBold"
+            WidthRequest="200"
+            TextColor="White"
+            CornerRadius="10"
+            Margin="0,15,0,30"
+            Clicked="OnBackButtonClicked"/>
 
     </VerticalStackLayout>
     </ScrollView>

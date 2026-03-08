@@ -34,7 +34,7 @@ namespace EmployeeManagementSystem.Views
         public LeaveRequests()
         {
             InitializeComponent();
-            _databaseService = new DatabaseService();
+            _databaseService = App.Database;
             LeaveRequestsList = new ObservableCollection<LeaveRequest>();
             ProfileImageSource = Preferences.Get("ProfileImagePath", "logo_app.png");
             BindingContext = this;
