@@ -135,7 +135,7 @@ namespace EmployeeManagementSystem.Views
 
         private async void OnLogOutButtonClicked(object sender, EventArgs e)
         {
-            await NavigateToPageAsync(new LoginView());
+            await App.LogoutAsync();
         }
 
         private async Task NavigateToPageAsync(ContentPage targetPage)

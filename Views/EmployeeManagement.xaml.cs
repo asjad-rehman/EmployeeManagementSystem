@@ -25,10 +25,10 @@ namespace EmployeeManagementSystem.Views
         public EmployeeManagement()
         {
             InitializeComponent();
-            _databaseService = App.Database; // Use DatabaseService from the App class
+            _databaseService = App.Database;
             ProfileImageSource = Preferences.Get("ProfileImagePath", "logo_app.png");
 
-            LoadEmployeesAsync(); // Fetch live data
+            LoadEmployeesAsync();
             BindingContext = this;
         }
 
@@ -36,14 +36,9 @@ namespace EmployeeManagementSystem.Views
         {
             try
             {
-                // Fetch employees from the database
                 var employees = await _databaseService.GetEmployeesAsync();
-
-                // Populate ObservableCollections
                 Employees = new ObservableCollection<Employee>(employees);
                 FilteredEmployees = new ObservableCollection<Employee>(Employees);
-
-                // Notify UI of data changes
                 OnPropertyChanged(nameof(Employees));
                 OnPropertyChanged(nameof(FilteredEmployees));
             }
@@ -56,101 +51,108 @@ namespace EmployeeManagementSystem.Views
         private void OnSearchTextChanged(object sender, TextChangedEventArgs e)
         {
             var searchText = e.NewTextValue?.ToLower() ?? string.Empty;
-
-            // Clear and repopulate the filtered list based on search text
             FilteredEmployees.Clear();
-
             var filtered = Employees.Where(emp =>
-                emp.Name.ToLower().Contains(searchText) || // Match name
-                emp.EmployeeID.ToString().Contains(searchText)); // Match employee ID
-
+                (emp.Name?.ToLower().Contains(searchText) ?? false) ||
+                emp.EmployeeID.ToString().Contains(searchText));
             foreach (var emp in filtered)
             {
                 FilteredEmployees.Add(emp);
             }
-
-            // Notify UI of data changes
             OnPropertyChanged(nameof(FilteredEmployees));
         }
 
         private async void OnAddEmployeeClicked(object sender, EventArgs e)
         {
+            string name = await DisplayPromptAsync("New Employee", "Enter employee name:");
+            if (string.IsNullOrWhiteSpace(name))
+                return;
+
+            string email = await DisplayPromptAsync("New Employee", "Enter employee email:");
+            if (string.IsNullOrWhiteSpace(email))
+                return;
+
+            string department = await DisplayPromptAsync("New Employee", "Enter employee department:");
+            if (string.IsNullOrWhiteSpace(department))
+                return;
+
+            string position = await DisplayPromptAsync("New Employee", "Enter employee position:");
+            if (string.IsNullOrWhiteSpace(position))
+                return;
+
             var newEmployee = new Employee
             {
-                Name = "New Employee",
-                Position = "New Position",
-                Department = "New Department",
-                Email = "new.email@example.com"
+                Name = name,
+                Email = email,
+                Department = department,
+                Position = position
             };
 
             await _databaseService.AddEmployeeAsync(newEmployee);
             Employees.Add(newEmployee);
             FilteredEmployees.Add(newEmployee);
+            await DisplayAlert("Success", $"Employee '{name}' added successfully!", "OK");
         }
 
-        private async void OnUpdateEmployeeClicked(object sender, EventArgs e)
+        private async void OnEditEmployeeClicked(object sender, EventArgs e)
         {
-            var selectedEmployee = Employees.FirstOrDefault(); // Replace with actual selection logic
-            if (selectedEmployee != null)
-            {
-                selectedEmployee.Name = "Updated Name";
-                selectedEmployee.Email = "updated.email@example.com";
-                selectedEmployee.Department = "Updated Department";
-                selectedEmployee.Position = "Updated Position";
+            var button = sender as Button;
+            var employee = button?.BindingContext as Employee;
+            if (employee == null) return;
 
-                await _databaseService.UpdateEmployeeAsync(selectedEmployee);
+            string name = await DisplayPromptAsync("Edit Employee", "Employee name:", initialValue: employee.Name);
+            if (string.IsNullOrWhiteSpace(name)) return;
 
-                // Refresh employees list
-                Employees.Clear();
-                var allEmployees = await _databaseService.GetEmployeesAsync();
-                foreach (var emp in allEmployees)
-                {
-                    Employees.Add(emp);
-                }
+            string email = await DisplayPromptAsync("Edit Employee", "Employee email:", initialValue: employee.Email);
+            if (string.IsNullOrWhiteSpace(email)) return;
 
-                FilteredEmployees = new ObservableCollection<Employee>(Employees);
-                OnPropertyChanged(nameof(FilteredEmployees));
-            }
+            string department = await DisplayPromptAsync("Edit Employee", "Employee department:", initialValue: employee.Department);
+            if (string.IsNullOrWhiteSpace(department)) return;
+
+            string position = await DisplayPromptAsync("Edit Employee", "Employee position:", initialValue: employee.Position);
+            if (string.IsNullOrWhiteSpace(position)) return;
+
+            employee.Name = name;
+            employee.Email = email;
+            employee.Department = department;
+            employee.Position = position;
+
+            await _databaseService.UpdateEmployeeAsync(employee);
+            LoadEmployeesAsync();
+            await DisplayAlert("Success", $"Employee '{name}' updated successfully!", "OK");
         }
 
         private async void OnDeleteEmployeeClicked(object sender, EventArgs e)
         {
-            var selectedEmployee = FilteredEmployees.FirstOrDefault(); // Replace with actual selection logic
-            if (selectedEmployee != null)
-            {
-                bool confirm = await DisplayAlert("Confirm", $"Delete {selectedEmployee.Name}?", "Yes", "No");
-                if (confirm)
-                {
-                    await _databaseService.DeleteEmployeeAsync(selectedEmployee.EmployeeID);
-                    Employees.Remove(selectedEmployee);
-                    FilteredEmployees.Remove(selectedEmployee);
-                }
-            }
+            var button = sender as Button;
+            var employee = button?.BindingContext as Employee;
+            if (employee == null) return;
+
+            bool confirm = await DisplayAlert("Confirm Delete", $"Are you sure you want to delete {employee.Name}?", "Yes", "No");
+            if (!confirm) return;
+
+            await _databaseService.DeleteEmployeeAsync(employee.EmployeeID);
+            Employees.Remove(employee);
+            FilteredEmployees.Remove(employee);
+            await DisplayAlert("Success", $"Employee '{employee.Name}' deleted.", "OK");
         }
 
         private void OnSearchButtonClicked(object sender, EventArgs e)
         {
-            // Use the SearchEntry text for filtering
             var searchText = SearchEntry.Text?.ToLower() ?? string.Empty;
-
-            // Clear and repopulate the filtered list based on search text
             FilteredEmployees.Clear();
-
             var filtered = Employees.Where(emp =>
-                emp.Name.ToLower().Contains(searchText) || // Match name
-                emp.EmployeeID.ToString().Contains(searchText)); // Match employee ID
-
+                (emp.Name?.ToLower().Contains(searchText) ?? false) ||
+                emp.EmployeeID.ToString().Contains(searchText));
             foreach (var emp in filtered)
             {
                 FilteredEmployees.Add(emp);
             }
-
-            // Notify UI of data changes
             OnPropertyChanged(nameof(FilteredEmployees));
         }
 
         private async void OnDashboardButtonClicked(object sender, EventArgs e) => await App.NavigateToPage(new Dashboard());
-        private async void OnLogOutButtonClicked(object sender, EventArgs e) => await App.NavigateToPage(new LoginView());
+        private async void OnLogOutButtonClicked(object sender, EventArgs e) => await App.LogoutAsync();
         private async void OnLeaveRequestsButtonClicked(object sender, EventArgs e) => await App.NavigateToPage(new LeaveRequests());
         private async void OnAdminSettingsButtonClicked(object sender, EventArgs e) => await App.NavigateToPage(new AdminSettings());
         private async void OnUserSettingsButtonClicked(object sender, EventArgs e) => await App.NavigateToPage(new UserSettings());
