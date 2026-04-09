@@ -2,8 +2,6 @@
 
 A cross-platform desktop and mobile application built with **.NET MAUI** for **Madina Enterprises** to streamline employee, department, and leave-request management.
 
-![Madina Enterprises](Madina%20Enterprises.png)
-
 ## Overview
 
 The Employee Management System (EMS) is a comprehensive business application designed to help organizations manage their workforce efficiently. It provides role-based access (Admin / User) and supports a full set of HR operations including employee records, department management, leave requests, and user account administration — all backed by a local SQLite database.
