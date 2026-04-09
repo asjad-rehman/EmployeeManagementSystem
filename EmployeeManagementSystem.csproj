@@ -105,13 +105,13 @@
 	  <None Remove="Resources\Images\email1.png" />
 	  <None Remove="Resources\Images\email4.png" />
 	  <None Remove="Resources\Images\emp.overview.png" />
-	  <None Remove="Resources\Images\emp.overview1.png" />
+	  <None Remove="Resources\Images\emp_overview1.png" />
 	  <None Remove="Resources\Images\employee_management.png" />
 	  <None Remove="Resources\Images\emp_manag.png" />
 	  <None Remove="Resources\Images\id.png" />
 	  <None Remove="Resources\Images\leave.png" />
 	  <None Remove="Resources\Images\leave.req.png" />
-	  <None Remove="Resources\Images\leave.req1.png" />
+	  <None Remove="Resources\Images\leave_req1.png" />
 	  <None Remove="Resources\Images\leave1.png" />
 	  <None Remove="Resources\Images\leave_requests.png" />
 	  <None Remove="Resources\Images\logout.png" />
@@ -119,9 +119,9 @@
 	  <None Remove="Resources\Images\password.png" />
 	  <None Remove="Resources\Images\password1.png" />
 	  <None Remove="Resources\Images\settings.png" />
-	  <None Remove="Resources\Images\small.leave.png" />
-	  <None Remove="Resources\Images\tot.dpt.png" />
-	  <None Remove="Resources\Images\tot.emp.png" />
+	  <None Remove="Resources\Images\small_leave.png" />
+	  <None Remove="Resources\Images\tot_dpt.png" />
+	  <None Remove="Resources\Images\tot_emp.png" />
 	  <None Remove="Resources\Images\username.png" />
 	  <None Remove="Resources\Images\username1.png" />
 	</ItemGroup>
