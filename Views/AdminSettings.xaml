@@ -86,7 +86,7 @@
                         <VerticalStackLayout>
                             <!-- Title and Button -->
                             <Grid ColumnDefinitions="40,*,180" Padding="5" Margin="0,0,0,10">
-                                <Image Source="emp.overview1.png" WidthRequest="45" HeightRequest="45" Grid.Column="0" VerticalOptions="Center" HorizontalOptions="Center" />
+                                <Image Source="emp_overview1.png" WidthRequest="45" HeightRequest="45" Grid.Column="0" VerticalOptions="Center" HorizontalOptions="Center" />
                                 <Label Text="Employee Management" FontSize="18" FontFamily="LatoBold" TextColor="White" Grid.Column="1" VerticalOptions="Center" Margin="12,0,0,0"/>
                                 <Button Text="New Employee" FontSize="Micro" TextColor="White" BackgroundColor="#2e2754" Grid.Column="2" WidthRequest="150" Clicked="OnAddEmployeeButtonClicked" />
                             </Grid>

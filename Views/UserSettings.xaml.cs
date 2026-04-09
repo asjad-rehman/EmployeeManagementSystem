@@ -40,14 +40,14 @@ namespace EmployeeManagementSystem.Views
             await App.NavigateToPage(new AdminSettings());
         }
 
-        private async void OnUserSettingsButtonClicked(object sender, EventArgs e)
+        private void OnUserSettingsButtonClicked(object sender, EventArgs e)
         {
-            await App.NavigateToPage(new UserSettings());
+            // Already on User Settings page — no action needed
         }
 
         private async void OnLogOutButtonClicked(object sender, EventArgs e)
         {
-            await App.NavigateToPage(new LoginView());
+            await App.LogoutAsync();
         }
 
         private async void OnDashboardButtonClicked(object sender, EventArgs e)
@@ -71,16 +71,15 @@ namespace EmployeeManagementSystem.Views
                         {
                             await stream.CopyToAsync(newStream);
                         }
-                        Preferences.Set("ProfileImagePath", localFilePath); // Save path
-                        // Display success message
-                        await DisplayAlert("Success", "Picture selected successfully!", "OK");
+                        Preferences.Set("ProfileImagePath", localFilePath);
+                        ProfileImageSource = localFilePath;
+                        await DisplayAlert("Success", "Profile picture updated!", "OK");
                     }
                 }
                 else
                 {
                     await DisplayAlert("Not Supported", "Photo picking is not supported on this device.", "OK");
                 }
-                await App.NavigateToPage(new UserSettings());
             }
             catch (Exception ex)
             {
@@ -94,29 +93,36 @@ namespace EmployeeManagementSystem.Views
             string entereduserEmail = userNameEntry.Text?.Trim();
             string enterednewPassword = passwordEntry.Text;
 
-            // Validate email format
             if (string.IsNullOrEmpty(entereduserEmail) || !IsValidEmail(entereduserEmail))
             {
                 await DisplayAlert("Invalid Input", "Please enter a valid email address.", "OK");
                 return;
             }
 
-            // Validate password field
             if (string.IsNullOrEmpty(enterednewPassword))
             {
                 await DisplayAlert("Invalid Input", "Password cannot be empty.", "OK");
                 return;
             }
-            bool changesSaved = await SaveUserSettingsAsync(entereduserEmail,enterednewPassword);
+
+            if (enterednewPassword.Length < 6)
+            {
+                await DisplayAlert("Invalid Input", "Password must be at least 6 characters long.", "OK");
+                return;
+            }
+
+            bool changesSaved = await SaveUserSettingsAsync(entereduserEmail, enterednewPassword);
 
             if (changesSaved)
             {
-                await DisplayAlert("Success", "Username and password have been changed successfully.", "OK");
-                await App.NavigateToPage(new EmployeeManagementSystem.Views.UserSettings());
+                Preferences.Set("CurrentUserEmail", entereduserEmail);
+                userNameEntry.Text = string.Empty;
+                passwordEntry.Text = string.Empty;
+                await DisplayAlert("Success", "Email and password have been changed successfully.", "OK");
             }
             else
             {
-                await DisplayAlert("Error", "Failed to change username and password. Please try again.", "OK");
+                await DisplayAlert("Error", "Failed to save changes. Please try again.", "OK");
             }
         }
         private bool IsValidEmail(string email)
@@ -124,10 +130,10 @@ namespace EmployeeManagementSystem.Views
             string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
             return Regex.IsMatch(email, pattern);
         }
-        private async Task<bool> SaveUserSettingsAsync(string newEmail,string newPassword)
+        private async Task<bool> SaveUserSettingsAsync(string newEmail, string newPassword)
         {
-            var currentSessionId=  Preferences.Get("CurrentUserSessionId",1);
-            return await _databaseService.UpdateUserEmailAndPasswordAsync(currentSessionId,newEmail,newPassword);
+            var currentSessionId = Preferences.Get("CurrentUserSessionId", 1);
+            return await _databaseService.UpdateUserEmailAndPasswordAsync(currentSessionId, newEmail, newPassword);
         }
     }
 }

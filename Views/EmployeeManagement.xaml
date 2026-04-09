@@ -33,9 +33,9 @@
                     ContentLayout="Left,10"
                     Padding="0,0,90,0"
                     FontFamily="LatoLight"
-                    FontSize="17" 
-                    BackgroundColor="#756a99" 
-                    TextColor="White" 
+                    FontSize="17"
+                    BackgroundColor="#756a99"
+                    TextColor="White"
                     HorizontalOptions="FillAndExpand"
                     Clicked="OnDashboardButtonClicked" />
             <Button Text="Employee Management"
@@ -43,18 +43,18 @@
                     ContentLayout="Left,10"
                     Padding="0,0,0,0"
                     FontFamily="LatoLight"
-                    FontSize="17" 
-                    BackgroundColor="#2d2653" 
-                    TextColor="White" 
+                    FontSize="17"
+                    BackgroundColor="#2d2653"
+                    TextColor="White"
                     HorizontalOptions="FillAndExpand" />
             <Button Text="Leave Requests"
                     ImageSource="leave1.png"
                     ContentLayout="Left,10"
                     Padding="0,0,60,0"
                     FontFamily="LatoLight"
-                    FontSize="17" 
-                    BackgroundColor="#756a99" 
-                    TextColor="White" 
+                    FontSize="17"
+                    BackgroundColor="#756a99"
+                    TextColor="White"
                     HorizontalOptions="FillAndExpand"
                     Clicked="OnLeaveRequestsButtonClicked" />
             <Button Text="Admin Settings"
@@ -62,9 +62,9 @@
                     ContentLayout="Left,10"
                     Padding="0,0,60,0"
                     FontFamily="LatoLight"
-                    FontSize="17" 
-                    BackgroundColor="#756a99" 
-                    TextColor="White" 
+                    FontSize="17"
+                    BackgroundColor="#756a99"
+                    TextColor="White"
                     HorizontalOptions="FillAndExpand"
                     Clicked="OnAdminSettingsButtonClicked" />
             <Button Text="Settings"
@@ -72,9 +72,9 @@
                     ContentLayout="Left,10"
                     Padding="0,0,110,0"
                     FontFamily="LatoLight"
-                    FontSize="17" 
-                    BackgroundColor="#756a99" 
-                    TextColor="White" 
+                    FontSize="17"
+                    BackgroundColor="#756a99"
+                    TextColor="White"
                     HorizontalOptions="FillAndExpand"
                     Clicked="OnUserSettingsButtonClicked" />
             <Button Text="Log Out"
@@ -82,9 +82,9 @@
                     ContentLayout="Left,10"
                     Padding="0,0,110,0"
                     FontFamily="LatoLight"
-                    FontSize="17" 
-                    BackgroundColor="#756a99" 
-                    TextColor="White" 
+                    FontSize="17"
+                    BackgroundColor="#756a99"
+                    TextColor="White"
                     HorizontalOptions="FillAndExpand"
                     Clicked="OnLogOutButtonClicked" />
         </StackLayout>
@@ -110,11 +110,11 @@
                  VerticalOptions="Center"
                  Margin="0,50,0,10" />
 
-        <!-- Search Box with Button -->
+        <!-- Search Box with Buttons -->
         <Grid Grid.Column="1"
               Grid.Row="1"
               Padding="20,10,20,10"
-              ColumnDefinitions="*,Auto"
+              ColumnDefinitions="*,Auto,Auto"
               HorizontalOptions="Fill"
               VerticalOptions="Start">
             <!-- Search Input -->
@@ -135,6 +135,16 @@
                     FontSize="15"
                     Clicked="OnSearchButtonClicked"
                     VerticalOptions="Center" />
+            <!-- Add Employee Button -->
+            <Button Text="+ Add Employee"
+                    Grid.Column="2"
+                    BackgroundColor="#81c767"
+                    TextColor="White"
+                    FontFamily="LatoBold"
+                    FontSize="15"
+                    Margin="10,0,0,0"
+                    Clicked="OnAddEmployeeClicked"
+                    VerticalOptions="Center" />
         </Grid>
 
         <!-- Employee Cards Section -->
@@ -151,11 +161,11 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <!-- Card -->
-                    <Frame BackgroundColor="#756a99" 
-                           CornerRadius="20" 
-                           Padding="10" 
-                           HasShadow="True" 
-                           HeightRequest="210" 
+                    <Frame BackgroundColor="#756a99"
+                           CornerRadius="20"
+                           Padding="10"
+                           HasShadow="True"
+                           HeightRequest="260"
                            WidthRequest="300">
                         <StackLayout Spacing="10">
                             <!-- Header with Name and Position -->
@@ -171,9 +181,9 @@
                                        HorizontalTextAlignment="Center" />
                             </StackLayout>
                             <!-- Divider Line -->
-                            <BoxView HeightRequest="1" BackgroundColor="White" Margin="0,10,0,10" />
+                            <BoxView HeightRequest="1" BackgroundColor="White" Margin="0,5,0,5" />
                             <!-- Employee Info with Icon -->
-                            <StackLayout Spacing="10">
+                            <StackLayout Spacing="8">
                                 <!-- Email -->
                                 <HorizontalStackLayout Spacing="10">
                                     <Image Source="email4.png"
@@ -208,6 +218,27 @@
                                            VerticalOptions="Center" />
                                 </HorizontalStackLayout>
                             </StackLayout>
+                            <!-- Action Buttons -->
+                            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0,5,0,0">
+                                <Button Text="Edit"
+                                        BackgroundColor="#db9451"
+                                        TextColor="White"
+                                        FontSize="13"
+                                        WidthRequest="80"
+                                        HeightRequest="35"
+                                        Padding="0"
+                                        CornerRadius="10"
+                                        Clicked="OnEditEmployeeClicked" />
+                                <Button Text="Delete"
+                                        BackgroundColor="#db5151"
+                                        TextColor="White"
+                                        FontSize="13"
+                                        WidthRequest="80"
+                                        HeightRequest="35"
+                                        Padding="0"
+                                        CornerRadius="10"
+                                        Clicked="OnDeleteEmployeeClicked" />
+                            </HorizontalStackLayout>
                         </StackLayout>
                     </Frame>
                 </DataTemplate>

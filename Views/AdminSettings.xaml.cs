@@ -258,6 +258,6 @@ namespace EmployeeManagementSystem.Views
         private async void OnEmployeeManagementButtonClicked(object sender, EventArgs e) => await App.NavigateToPage(new EmployeeManagement());
         private async void OnUserSettingsButtonClicked(object sender, EventArgs e) => await App.NavigateToPage(new UserSettings());
         private async void OnLeaveRequestsButtonClicked(object sender, EventArgs e) => await App.NavigateToPage(new LeaveRequests());
-        private async void OnLogOutButtonClicked(object sender, EventArgs e) => await App.NavigateToPage(new LoginView());
+        private async void OnLogOutButtonClicked(object sender, EventArgs e) => await App.LogoutAsync();
     }
 }

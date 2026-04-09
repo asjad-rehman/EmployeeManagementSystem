@@ -289,12 +289,12 @@ namespace EmployeeManagementSystem.Views
         private async void OnDashboardButtonClicked(object sender, EventArgs e) { await App.NavigateToPage(new Dashboard()); }
         private async void OnEmployeeManagementButtonClicked(object sender, EventArgs e) { await App.NavigateToPage(new EmployeeManagement()); }
         private async void OnAdminSettingsButtonClicked(object sender, EventArgs e) { await App.NavigateToPage(new AdminSettings()); }
-        private async void OnLogOutButtonClicked(object sender, EventArgs e) { await App.NavigateToPage(new LoginView()); }
+        private async void OnLogOutButtonClicked(object sender, EventArgs e) { await App.LogoutAsync(); }
         private async void OnUserSettingsButtonClicked(object sender, EventArgs e) { await App.NavigateToPage(new UserSettings()); }
 
         private void OnLeaveRequestsButtonClicked(object sender, EventArgs e)
         {
-            // add code
+            // Already on Leave Requests page — no action needed
         }
 
         private async void OnApproveRequest(object sender, EventArgs e)
