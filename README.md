@@ -9,7 +9,7 @@ The Employee Management System (EMS) is a comprehensive business application des
 ## Features
 
 ### Authentication & User Management
-- Secure login with SHA-256 password hashing
+- Local sign-in for the academic prototype
 - Account creation and registration
 - Forgot password / password reset workflow
 - Role-based access control (Admin vs. User)
@@ -119,8 +119,8 @@ dotnet workload install maui
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/shehanshah1/employeemanagementsystem.git
-cd employeemanagementsystem
+git clone https://github.com/asjad-rehman/EmployeeManagementSystem.git
+cd EmployeeManagementSystem
 ```
 
 ### Build
@@ -192,3 +192,12 @@ This project is developed for Madina Enterprises. All rights reserved.
 - Built with [.NET MAUI](https://dotnet.microsoft.com/apps/maui)
 - SQLite ORM powered by [sqlite-net-pcl](https://github.com/praeclarum/sqlite-net)
 - Fonts: [Lato](https://fonts.google.com/specimen/Lato)
+
+
+## Team and scope
+
+This was a five-person academic team project. Muhammad Asjad Rehman Hashmi contributed to full-stack feature integration and delivery coordination. The commit history records individual implementation credit. The original team repository was hosted by [Shehanshah1](https://github.com/Shehanshah1/employeemanagementsystem).
+
+## Security limitations
+
+This prototype uses a fast, unsalted SHA-256 password hash. A production system would require a purpose-built password hashing algorithm, stronger account recovery and a security review. A database file is tracked in this repository. A read-only inspection of the tracked database found one empty employee table and no account table. Use fictitious records for development. Start with a clean local application data directory and use fictitious records during evaluation. No automated test suite or CI workflow was identified in the default branch.
