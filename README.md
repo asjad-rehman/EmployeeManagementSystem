@@ -200,4 +200,4 @@ This was a five-person academic team project. Muhammad Asjad Rehman Hashmi contr
 
 ## Security limitations
 
-This prototype uses a fast, unsalted SHA-256 password hash. A production system would require a purpose-built password hashing algorithm, stronger account recovery and a security review. A database file is tracked in this repository. Its contents have not been verified as synthetic. Start with a clean local application data directory and use fictitious records during evaluation. No automated test suite or CI workflow was identified in the default branch.
+This prototype uses a fast, unsalted SHA-256 password hash. A production system would require a purpose-built password hashing algorithm, stronger account recovery and a security review. A database file is tracked in this repository. A read-only inspection of the tracked database found one empty employee table and no account table. Use fictitious records for development. Start with a clean local application data directory and use fictitious records during evaluation. No automated test suite or CI workflow was identified in the default branch.
